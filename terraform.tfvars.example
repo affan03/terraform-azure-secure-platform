@@ -1,0 +1,49 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and customize for your environment
+# DO NOT commit terraform.tfvars to version control
+
+name_prefix         = "secure-platform"
+resource_group_name = "rg-secure-platform"
+location            = "eastus"
+
+address_space                = ["10.0.0.0/16"]
+app_subnet_address_prefixes  = ["10.0.1.0/24"]
+endpoint_subnet_address_prefixes = ["10.0.2.0/24"]
+
+# Storage Account Configuration
+storage_account_tier              = "Standard"
+storage_account_replication_type  = "LRS"
+storage_shared_access_key_enabled = true
+storage_public_network_access_enabled = false
+storage_containers                = ["app-data", "logs"]
+storage_allowed_ips               = [] # Add allowed IPs if needed
+
+# Key Vault Configuration
+key_vault_sku                   = "standard"
+key_vault_soft_delete_retention_days = 90
+key_vault_purge_protection_enabled = true
+key_vault_public_network_access_enabled = false
+key_vault_allowed_ips           = [] # Add allowed IPs if needed
+# key_vault_secrets              = {
+#   "database-connection-string" = "your-secret-value-here"
+# }
+
+# App Service Configuration
+app_service_os_type    = "Linux"
+app_service_sku_name   = "P1v3"
+app_service_zone_balancing = false
+app_service_application_stack = {
+  node_version = "18-lts"
+}
+app_service_app_settings = {
+  "WEBSITE_ENABLE_SYNC_UPDATE_SITE" = "true"
+  "SCM_DO_BUILD_DURING_DEPLOYMENT"  = "true"
+}
+
+# Tags
+tags = {
+  Environment = "production"
+  ManagedBy   = "Terraform"
+  Purpose     = "Secure Azure Platform"
+  Team        = "Platform Engineering"
+}

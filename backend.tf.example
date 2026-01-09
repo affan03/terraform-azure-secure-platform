@@ -1,0 +1,29 @@
+# Example backend configuration
+# Copy this file to backend.tf and configure with your values
+# This uses Azure Storage as the backend for Terraform state
+
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-terraform-state"
+    storage_account_name = "tfstatestorageaccount"
+    container_name       = "tfstate"
+    key                  = "secure-platform.terraform.tfstate"
+    
+    # Optional: Use Azure AD authentication
+    # subscription_id      = "<subscription-id>"
+    # tenant_id           = "<tenant-id>"
+  }
+}
+
+# Alternative: Use Remote Backend
+# terraform {
+#   backend "remote" {
+#     organization = "your-organization"
+#     workspaces {
+#       name = "secure-platform"
+#     }
+#   }
+# }
+
+# To initialize with backend:
+# terraform init -backend-config=backend.tfvars
